@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Emp Reset Page</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" 
+	integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+	 <style>
+
+
+			body {
+			          /* margin: 0;
+			           padding: 0; */
+					   
+					   
+			           height: 100vh;
+			           background-image:url("/p_img/bg_b1.jpg") ;
+			           background-size: cover;
+					   background-position:center;
+			           font-family: Arial, sans-serif;
+			           align-items: center;
+			           color: black;
+			           min-height:100vh;   /*ensure full height */
+					   overflow-y:auto;   /*allow scroll only if absolutely need */
+					   
+					 text-align:center;
+			       }
+
+			    /*  .content {
+						   background: rgb(18, 54, 163);
+						     padding: 40px;
+						     border-radius: 15px;
+						     box-shadow: 0 4px 20px black;
+						     max-width: 550px;
+						     text-align: center;
+							margin:60px auto; 
+							  max-width:600px; 
+							 
+			   	       }  */
+					   
+
+					   h1 {
+					       font-size: 30px;
+					       font-weight: bold;
+					       margin-bottom: 15px;
+					       color: black;
+						   text-align: center
+					   }
+
+
+			       #t {
+			           font-size: 14px;
+			           font-weight: bold;
+			           margin-bottom: 15px;
+					color: darkgray;
+			       }
+
+
+		       p {
+		           font-size: 16px;
+		           margin-bottom: 20px;
+		          }
+
+		       .btn {
+		           padding: 12px 25px;
+		           background: #b5d4e3;
+		           color: rgb(46, 43, 43);
+		           text-decoration: none;
+		           border-radius: 10px;
+		           font-size: 15px;
+				   transition: background 0.3s ease;
+		       }
+
+		       .btn:hover {
+		           background: #85abc9;
+		       }
+			   
+			   footer{
+				 margin-top:40px;  /* space abobe footer*/
+				 width:100%;
+				 height:50px;
+				 background-color:black;
+				 color:white;
+				 text-align:center;
+				 line-height:50px;
+				 font-size:10px;
+				 overflow:hidden;
+			   }
+			 /*  img{
+				width:250px;
+				margin:20px;
+			   }   */
+		
+
+	 </style>
+  </head>
+  <body>
+	<nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+		<div class="container-fluid">
+			<a class="navbar-brand" href="/Emp_reset">JOHNS' cars</a>
+			
+			<div >	 
+				 <ul class="navbar-nav">
+					<li class="nav-item">
+						<span id='t'></span>
+						<a class="btn btn-outline-light" th:href="@{/Emp_dash}"> <b>BACK</b></a>
+					</li>
+				 </ul>
+			</div>
+		</div>
+	</nav>
+	
+	<div class="container text-center">
+		<br>
+		
+		<!--search form-->
+		<h1>Employee Reset Page</h1>
+		
+		<form th:action="@{/Emp_reset}" th:object="${getDto}" method="post">
+			<label>Enter Employee ID:</label>
+			<input type="text" th:field="*{emp_id}" placeholder="Enter ID"
+			class="form-control" />
+			<span th:if="${#fields.hasErrors('emp_id')}" th:errors="*{emp_id}"
+			  class="text-danger"></span>
+			  <br>
+			<button class="btn" type="submit">SEARCH</button>
+		</form>
+		
+		<!--<form th:action="@{/Emp_reset}" th:object="${getDto}" method="post">
+		    <label>Enter Employee ID:</label>
+
+		    <input type="text"
+		           th:field="*{emp_id}"
+		           class="form-control"
+		           placeholder="Enter ID"/>
+
+		    <span th:if="${#fields.hasErrors('emp_id')}"
+		          th:errors="*{emp_id}"
+		          class="text-danger"></span>
+            <br>
+		    <button class="btn" type="submit">SEARCH</button>
+		</form>-->
+
+		
+		<br>
+		
+		<hr>
+
+			<!--this error code is much better compare with 2nd code ,which is wrote bottom-->
+			<div th:if="${res}"
+			     class="alert alert-dismissible fade show mt-3 alert-info"
+			     role="alert">
+
+			    <span th:text="${res}"></span>
+
+			    <button type="button"
+			            class="btn-close"
+			            data-bs-dismiss="alert"
+			            aria-label="Close"></button>
+			</div>
+	
+	   <div th:if="${emps != null and !emps.isEmpty()}">	
+			<h2>Employee Details</h2>
+			
+
+
+			
+
+		<!--	
+			<form th:object="${editDto}" class="mb-3">
+				<label>ID</label>
+				<input type="text" th:field="*{emp_id}"  class="form-control" readonly /> 
+							
+				<label>NAME</label>
+				<input type="text" th:field="*{emp_name}"  class="form-control" readonly /> 
+						
+				<label>PHONE</label>
+				<input type="text" th:field="*{emp_phone}"  class="form-control" readonly /> 
+					
+				<label>EMAIL</label>
+				<input type="email" th:field="*{emp_email}"  class="form-control" readonly /> 
+				
+				<label>PASSWORD</label>
+				<input type="text" th:field="*{emp_password}"  class="form-control" readonly /> 
+				
+				<label>ROLE</label>
+				<input type="text" th:field="*{emp_role}" readonly /> <br>
+				<label>ROLE</label>
+				<input type="text"  class="form-control"
+				       th:value="${emps[0].emp_role}"
+				       readonly />
+					
+			</form> -->
+			
+    	</div> 	
+
+	
+	<!--table display	-->		
+	
+	<table>
+		<thead>
+			<tr>
+				<th>ID</th>
+				<th>NAME</th>
+				<th>PHONE</th>
+				<th>EMAIL</th>
+				<th>PASSWORD</th>
+			</tr>
+		</thead>
+		    <tr th:each="emp : ${emps}">
+				<td th:text="${emp.emp_id}"></td>
+				<td th:text="${emp.emp_name}"></td>
+				<td th:text="${emp.emp_phone}"></td>
+				<td th:text="${emp.emp_email}"></td>
+				<td th:text="${emp.emp_password}"></td>
+			</tr>
+		<tbody>
+			
+		</tbody>
+	</table>
+							
+		<hr>
+		
+		<!--edit form-->
+		<div th:if="${editDto !=null}">
+		<h3>Edit Employee</h3>
+		
+		<form th:action="@{/Emp_update}" th:object="${editDto}" method="post" >
+			
+			<label>ID:</label>
+			<input type="text" th:field="*{emp_id}" readonly class="form-control"/>
+			 <br>
+							
+			<label>NAME:</label>
+			<input type="text" th:field="*{emp_name}" class="form-control"/>
+			<span th:if="${#fields.hasErrors('emp_name')}" th:errors="*{emp_name}"
+			      class="text-danger"></span> <br>
+							
+			<label>PHONE:</label>
+			<input type="text" th:field="*{emp_phone}"  class="form-control"/>
+			<span th:if="${#fields.hasErrors('emp_phone')}" th:errors="*{emp_phone}"
+			      class="text-danger"></span> <br>
+							
+			<label>EMAIL:</label>
+			<input type="email" th:field="*{emp_email}" class="form-control"/>
+			<span th:if="${#fields.hasErrors('emp_email')}" th:errors="*{emp_email}"
+				  class="text-danger"></span> <br>
+							
+			<label>PASSWORD:</label>
+			<input type="text" th:field="*{emp_password}" class="form-control"/>
+			<span th:if="${#fields.hasErrors('emp_password')}" th:errors="*{emp_password}"
+				  class="text-danger"></span> <br>
+							
+			<button type="submit" class="btn">UPDATE</button>
+			<button type="reset" class="btn">CLEAR</button>
+				<a href="/" class="btn">HOME</a>			
+			
+		</form>
+    </div>
+	<hr>
+	
+	<!--delete form-->
+			<div>
+				<h3>DELETE EMPLOYEE</h3>
+				<form th:action="@{/Emp_delete}" th:object="${deleteDto}" method="post">
+					<label>EMP ID</label>
+					<input type="text" class="form-control" th:field="*{emp_id}"
+					placeholder="EMP ID" />
+					<spam th:if="${#fields.hasErrors('emp_id')}" th:errors="*{emp_id}" 
+					       class="text-danger"></spam>
+						   <br>
+					<button type="submit" 
+					       onclick="return confirm('Are you want to delete this ID?');" >
+					      DELETE</button>	   
+				</form>
+
+				<div th:if="${res}"
+				     class="alert alert-info alert-dismissible fade show mt-2"
+				     role="alert">
+
+				    <p th:text="${res}" class="mb-0"></p>
+
+				    <button type="button"
+				            class="btn-close"
+				            data-bs-dismiss="alert"
+				            aria-label="Close"></button>
+				</div>
+
+
+			</div>
+	
+	</div>
+	
+	<footer>
+		&copy; JOHN CAR | DESIGNED BY JOHN CAR PALACE
+	</footer>
+	
+
+	<script>
+	               function dt() {
+	                   const d = new Date();
+
+	                const opt = {
+	                   
+	                       weekday: 'long',
+	                       year: 'numeric',
+	                       month: 'long',
+	                       day: 'numeric',
+	                       hour: '2-digit',
+	                       minute: '2-digit',
+	                       second: '2-digit',
+	                       hour:'2-digit'
+	                   };
+					
+
+	                   document.getElementById('t').innerText =d;
+	               }
+
+	               setInterval(dt, 1000);
+	               dt();
+	 </script> 
+	 
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+	 integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+  </body>
+</html>

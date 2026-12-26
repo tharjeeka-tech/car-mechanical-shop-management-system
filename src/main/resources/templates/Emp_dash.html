@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Emp Dash Page</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" 
+	integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+	 <style>
+
+
+			body {
+			          /* margin: 0;
+			           padding: 0; */
+					   
+					   
+			           height: 100vh;
+			           background-image:url("/p_img/bg_y1.jpg") ;
+			           background-size: cover;
+					   background-position:center;
+			           font-family: Arial, sans-serif;
+			           align-items: center;
+			           color: white;
+			           min-height:100vh;   /*ensure full height */
+					   overflow-y:auto;   /*allow scroll only if absolutely need */
+					   
+					 
+			       }
+
+			   .content {
+			   	         
+						   
+						   background:maroon;
+						     padding: 40px;
+						     border-radius: 15px;
+						     box-shadow: 0 4px 20px black;
+						     max-width: 550px;
+						     text-align: center;
+							margin:60px auto; 
+							  max-width:600px; 
+							 
+			   	       }
+					   
+
+					   h1 {
+					       font-size: 30px;
+					       font-weight: bold;
+					       margin-bottom: 15px;
+					       color: white;
+					   }
+
+
+			       #t {
+			           font-size: 14px;
+			           font-weight: bold;
+			           margin-bottom: 15px;
+					color: darkgray;
+			       }
+
+
+		       p {
+		           font-size: 16px;
+		           margin-bottom: 20px;
+		          }
+
+		       .btn {
+		           padding: 12px 25px;
+		           background: #b5d4e3;
+		           color: rgb(46, 43, 43);
+		           text-decoration: none;
+		           border-radius: 10px;
+		           font-size: 15px;
+				   transition: background 0.3s ease;
+		       }
+
+		       .btn:hover {
+		           background:darkgray;
+		       }
+			   
+			   footer{
+				 margin-top:40px;  /* space abobe footer*/
+				 width:100%;
+				 height:50px;
+				 background-color:black;
+				 color:white;
+				 text-align:center;
+				 line-height:50px;
+				 font-size:10px;
+				 
+			   }
+			   img{
+				width:250px;
+				margin:20px;
+			   }
+		
+
+	 </style>
+  </head>
+  <body>
+	<nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+		<div class="container-fluid">
+			<a class="navbar-brand" href="/Emp_dash">JOHN CAR PALACE</a>
+			
+			<div class="collapse navbar-collapse">
+				 <ul class="navbar-nav me-auto">
+					 <li class="nav-item">
+						<a class="nav-link active" th:href="@{/Emp_reset}">Emp Reset</a>
+					 </li> 
+					 <li class="nav-item">
+						<a class="nav-link" th:href="@{/Emp_all}">Emp All</a>
+					 </li>
+				 </ul>
+				 <ul class="navbar-nav">
+					<li class="nav-item">
+						<strong>WELCOME, <span th:text="${emp_name}" gap-2></span></strong>
+						<a class="btn btn-outline-light" th:href="@{/Emp_login}"> <b>LOGOUT</b></a>
+					</li>
+				 </ul>
+			</div>
+		</div>
+	</nav>
+	
+	<div class="content">
+		
+		<h1>JOHN CAR PALACE</h1>
+		<br>
+	
+		<img src="/p_img/redcar.jpg" alt="no img" class="car-img">
+		<br>
+		<a class="btn btn-danger"  href="/Part">PARTS</a><br>
+		<br>
+		<a class="btn btn-danger"  href="/User_login">CUSTOMER</a><br>
+		<br>
+		<!--<a class="btn btn-danger"  href="/Bill">BILL</a><br>-->
+		
+		<br>
+	</div>
+	
+	<footer>
+		&copy; JOHN CAR | DESIGNED BY JOHN CAR PALACE.
+	</footer>
+	
+
+	<script>
+	               function dt() {
+	                   const d = new Date();
+
+	                const opt = {
+	                   
+	                       weekday: 'long',
+	                       year: 'numeric',
+	                       month: 'long',
+	                       day: 'numeric',
+	                       hour: '2-digit',
+	                       minute: '2-digit',
+	                       second: '2-digit',
+	                       hour: true
+	                   };
+					
+
+	                   document.getElementById('t').innerText =d;
+	               }
+
+	               setInterval(dt, 1000);
+	               dt();
+	 </script> 
+	 
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+	 integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+  </body>
+</html>

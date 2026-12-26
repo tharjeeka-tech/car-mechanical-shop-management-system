@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Employee Signup page</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+	 rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+	 
+	 <style>
+		
+		body {
+		          
+				   
+				   /* margin: 0;
+				   		           padding: 0; */
+				   				   
+				   				   
+				   		           height: 100vh;
+				   		           background-image:url("/p_img/bg_p1.jpg");
+				   		           background-size: cover;
+				   				   background-position:center;
+				   		           font-family: Arial, sans-serif;
+				   		           align-items: center;
+				   		           color:darkblue;
+				   		           min-height:100vh;   /*ensure full height */
+				   				   overflow-y:auto;   /*allow scroll only if absolutely need */
+				   				   
+		       }
+
+		
+			   h1 {
+			   	           font-size: 30px;
+			   	           font-weight: bold;
+			   	           margin-bottom: 15px;
+			   	           color: darkblue;
+			   	       }
+
+
+
+			       #t {
+			           font-size: 14px;
+			           font-weight: bold;
+			           margin-bottom: 15px;
+					color:white;
+			       }
+
+
+		       p {
+		           font-size: 16px;
+		           margin-bottom: 20px;
+		       }
+
+		       .car-img {
+		           width: 250px;
+		           margin: 30px auto;
+		           display: block;
+		           box-shadow: 0px 15px 20px black;
+				border-radius: 10px;
+		       }
+
+		       .btn {
+		           padding: 12px 25px;
+		           background: #b5d4e3;
+		           color: darkblue;
+		           text-decoration: none;
+		           border-radius: 10px;
+		           font-size: 15px;
+		           transition: background 0.3s case;
+		       }
+
+		       .btn:hover {
+		           background: #85abc9;
+		       }
+			   
+			   footer{
+				padding:45px
+			   			 margin-top:50px;  /* space abobe footer*/
+			   			 width:100%;
+			   			 height:50px;
+			   			 background-color:black;
+			   			 color:white;
+			   			 text-align:center;
+			   			 line-height:50px;
+			   			 font-size:10px;
+			   			 
+			   		   }
+		
+	
+	 </style>
+  </head>
+  <body>
+	
+	
+	   <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+			<div class="container-fluid">
+				<a class="navbar-brand" href="/"><b>JOHN CAR PALACE</b></a>
+				
+				<div class="collapse navbar-collapse">
+					 <ul class="navbar-nav me-auto">
+						 <li class="nav-item">
+							<a class="nav-link active">No.30, MAIN STREET COLOMBO.</a>
+						 </li>
+						 <li class="nav-item">
+							<a class="nav-link"></a>
+						 </li>
+					 </ul>
+					 <ul class="navbar-nav">
+						<li class="nav-item">
+							<a class="nav-link" id="t"></a>
+						</li>
+					 </ul>
+				</div>
+			</div>
+		</nav>
+	
+	
+     <div class="container">
+		
+		<br>
+		<br>
+		<br>
+	     <h1>EMPLOYEE SIGNUP PAGE</h1> 
+		 
+		 <form th:action="@{/Emp_signup}" th:object="${emp_insert_dto}" method="post">
+			
+
+			     <div>
+				       <lable> EMP ID:</lable>
+				       <input type="text" th:field="*{emp_id}" class="form-control"/>
+				       <span th:if="${#fields.hasErrors('emp_id')}"
+				        th:errors="*{emp_id}"  
+				         class="text-danger"> 
+				        </span>
+			      </div>
+
+			      <div>
+						<lable> EMP NAME:</lable>
+						<input type="text" th:field="*{emp_name}" class="form-control"/>
+						<span th:if="${#fields.hasErrors('emp_name')}"
+						th:errors="*{emp_name}"  
+						class="text-danger"> 
+						</span>
+			      </div>
+
+			      <div>
+						<lable> EMP PHONE:</lable>
+						<input type="text" th:field="*{emp_phone}" class="form-control"/>
+						<span th:if="${#fields.hasErrors('emp_phone')}"
+						th:errors="*{emp_phone}"  
+						class="text-danger"> 
+						</span>
+			      </div>
+
+			      <div>
+						<lable> EMP EMAIL:</lable>
+								
+						<input type="text" th:field="*{emp_email}" class="form-control"/>
+						<span th:if="${#fields.hasErrors('emp_email')}"
+								th:errors="*{emp_email}"  
+								class="text-danger"> 
+						</span>
+			      </div>
+				  
+				  <div>
+				  			<lable> EMP PASSWORD:</lable>
+				  			<input type="text" th:field="*{emp_password}" class="form-control"/>
+				  			<span th:if="${#fields.hasErrors('emp_password')}"
+				  			th:errors="*{emp_password}"  
+				  			class="text-danger"> 
+				  			</span>
+				  </div>
+				  <br>
+				  		
+				<div class="d-flex gap-5 justify-content-center"> 
+					<button type="submit" class="btn">SIGNUP</button>
+					<button type="reset" class="btn">CLEAR</button>
+					<a href="/" class="btn">Go to Home</a>
+				</div>					
+			
+		 </form>
+		 
+		 <br>
+		 
+		<div th:if="${insertResult}"
+		      th:classappend="${insertResult.contains('ALREADY IN DB')} ? 
+		 	 'alert alert-danger alert-dismissible fade show mt-3' : 
+		 	 'alert alert-success alert-dismissible fade show mt-3'" 
+		 	 role="alert">
+		 	
+		 	 <span th:text="${insertResult}"></span>
+		 	 <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="close" ></button>
+		 </div>
+
+
+		 </div>
+	           
+	 </div>
+	 <br>
+
+	 <footer>
+	 	&copy; KAASHIV CAR | DESIGNED BY JOHN CAR PALACE
+	 </footer>
+	
+		<script>
+		               function dt() {
+		                   const d = new Date();
+
+		                const opt = {
+		                   
+		                       weekday: 'long',
+		                       year: 'numeric',
+		                       month: 'long',
+		                       day: 'numeric',
+		                       hour: '2-digit',
+		                       minute: '2-digit',
+		                       secoud: '2-digit',
+		                       hour: true
+		                   };
+						
+
+		                   document.getElementById('t').innerText = d;
+		               }
+
+		               setInterval(dt, 1000);
+		               dt();
+		 </script> 
+		 
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" 
+	integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+  </body>
+</html>
